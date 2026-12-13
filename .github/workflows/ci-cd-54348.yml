@@ -1,1 +1,45 @@
+name: CI-CD Juliana 54348
 
+on:
+  push:
+    branches:
+      - ci-cd-54348
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile project
+        run: mvn --batch-mode clean compile
+
+      - name: Run automated tests
+        run: mvn --batch-mode test
+
+      - name: Package application
+        run: mvn --batch-mode package -DskipTests
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: battleship-jar-54348
+          path: target/BattleshipGamePlayer-2.0.jar
+          if-no-files-found: error
