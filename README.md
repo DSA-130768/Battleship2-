@@ -70,7 +70,17 @@ Hits are calculated based on the intersection of the shot vector and the ship's 
    ```bash
    javac Main.java && java Main
    ```
+---
 
+## 🐳 Docker
+
+Build and run the application locally using Docker:
+
+4. **Build the Docker image and run the container:**
+   ```bash
+   docker build -t battleship-game:latest .
+   docker run --rm -p 8080:8080 battleship-game:latest
+   ```
 ---
 
 ## 📚 Documentation
